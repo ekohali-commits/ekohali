@@ -1,0 +1,46 @@
+name: Build MyVideoDownload
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r MyVideoDownload/requirements.txt
+        pip install pyinstaller
+
+    - name: Build Portable EXE (PyInstaller)
+      run: |
+        python -m PyInstaller --noconfirm --onedir --windowed --name "MyVideoDownload" --icon "icon_video.ico" --add-data "icon_video.ico;." --add-data "icon_video.png;." MyVideoDownload\myvideodownload\__main__.py
+
+    - name: Build Installer (Inno Setup)
+      # Inno Setup is pre-installed on windows-latest runners
+      run: |
+        "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
+
+    - name: Upload Portable Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: MyVideoDownload-Portable
+        path: dist/MyVideoDownload/
+
+    - name: Upload Installer Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: MyVideoDownload-Installer
+        path: Output/*.exe
