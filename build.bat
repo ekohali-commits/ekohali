@@ -23,7 +23,7 @@ echo.
 echo [3/4] Building Portable EXE with PyInstaller...
 :: Using --windowed to hide console
 :: Using --onedir for faster startup and easier debugging, wrapped in installer anyway
-python -m PyInstaller --noconfirm --onedir --windowed --name "MyVideoDownload" --icon "icon_video.ico" --add-data "icon_video.ico;." --add-data "icon_video.png;." MyVideoDownload\myvideodownload\__main__.py
+python -m PyInstaller --noconfirm --onedir --windowed --name "MyVideoDownload" --icon "icon_video.ico" --add-data "icon_video.ico;." --add-data "icon_video.png;." run.py
 echo.
 if errorlevel 1 (
     echo Error during PyInstaller build!

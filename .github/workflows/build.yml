@@ -26,7 +26,9 @@ jobs:
 
     - name: Build Portable EXE (PyInstaller)
       run: |
-        python -m PyInstaller --noconfirm --onedir --windowed --name "MyVideoDownload" --icon "icon_video.ico" --add-data "icon_video.ico;." --add-data "icon_video.png;." MyVideoDownload\myvideodownload\__main__.py
+        # Use forward slashes or single quotes for paths to avoid YAML issues
+        # Also using run.py as the entry point
+        python -m PyInstaller --noconfirm --onedir --windowed --name "MyVideoDownload" --icon "icon_video.ico" --add-data "icon_video.ico;." --add-data "icon_video.png;." run.py
 
     - name: Build Installer (Inno Setup)
       # Inno Setup is pre-installed on windows-latest runners
